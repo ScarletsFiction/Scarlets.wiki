@@ -6,45 +6,60 @@ use \Scarlets\Library\WebRequest;
 ### loadURL
 Web Request with curl extension
 ```php
-WebRequest::loadURL(url, data="")
+WebRequest::loadURL($url, $options=null)
 ```
 
-`url` can also be an array if you would like to do paralel request in a time.
+`url` can also be an array if you would like to do parallel request in a time.
 
 ```php
 $data = WebRequest::loadURL('https://www.google.com', [
     'ssl'=>false, // Skip ssl verification
-    'header'=>['Some: header'],
-    'post'=>['data' => 'anything'],
-    /*
-    'method'=>'post',
-    'cookiefile'=>'path',
+    'header'=>['some'=>'header'],
+    'data'=>['key' => 'value'],
+    # If you have deep key value data you
+    # should use `JSON_POST` for the method
+    'method'=>'POST',
+    'cookiefile'=>'path/to/file',
     'cookie'=>'urlencoded=data',
     'limitSize'=>10, // In KB
     'proxy'=>['ip' => '127.0.0.1', 'port' => 8000],
     'returnheader' => true // Return header only
-    */
 ]);
 ```
 
 ### giveFiles
-From this server to client browser
+Send file from this server to client browser
 ```php
-WebRequest::giveFiles(filePath, fileName = null)
+WebRequest::giveFiles($filePath, $fileName = null)
 ```
 
 ### download
-From other server to local file
+Download file from other server to local file
 ```php
-WebRequest::download(from, to, type="curl")
+WebRequest::download($assocArray, $options=null)
+
+// Example:
+WebRequest::download([$fromURL => $toPath], [
+  /* This $options is similar like loadURL */
+]);
+```
+
+### contentSize
+Get `Content-Size` of an URL
+```php
+WebRequest::contentSize($url);
 ```
 
 ### receiveFile
-From client browser to this server
+Receive uploaded file from client browser to this server
 ```php
-WebRequest::receiveFile(directory, allowedExt, rename='')
+WebRequest::receiveFile($field, $dirPath, $allowedExt, $fileName='');
+
+// Example
+<input name="myFile" type="file">
+
+WebRequest::receiveFile('myFile', '/home/storage', ['css', 'js', 'png']);
 ```
 
 Make sure you limit the allowed extension to<br>
-avoid security issue
-> allowedExt = ['css', 'js', 'png']
+avoid security issue.
