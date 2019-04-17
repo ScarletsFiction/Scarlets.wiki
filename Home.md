@@ -1,1 +1,2 @@
-The documentation currently being written
+Hello!
+You can choose the documentation on the right menu.
