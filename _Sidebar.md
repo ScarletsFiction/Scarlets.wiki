@@ -1,20 +1,12 @@
-You may need to assign the namespace to the top of your code
-```php
-use \Scarlets\Library\FileSystem\LocalFile;
-```
-
-The filesystem configuration are stored on `/config/filesystem.php`.<br>
-Then you can pass `{the storage name}/your/path` to the LocalFile function.
-
-### load
-Load contents from file
-```php
-LocalFile::load(path);
-```
-
-```php
-$data = LocalFile::load('{app}/data/text.inf');
-```
-
-These function will be documented later
-`load, size, append, prepend, createDir, put, search, lastModified, copy, rename, move, delete, read, tail, zipDirectory, extractZip, zipStatus`
+  * [Home](https://github.com/ScarletsFiction/Scarlets/wiki)
+  * [Console](https://github.com/ScarletsFiction/Scarlets/wiki/Console)
+  * [Router](https://github.com/ScarletsFiction/Scarlets/wiki/Router)
+  * [Language](https://github.com/ScarletsFiction/Scarlets/wiki/Language)
+  * Library
+    * [Cache](https://github.com/ScarletsFiction/Scarlets/wiki/Cache)
+    * [Crypto](https://github.com/ScarletsFiction/Scarlets/wiki/Crypto)
+    * [Database](https://github.com/ScarletsFiction/Scarlets/wiki/Database)
+    * FileSystem
+      * [LocalFile](https://github.com/ScarletsFiction/Scarlets/wiki/FileSystem_LocalFile)
+    * [Socket](https://github.com/ScarletsFiction/Scarlets/wiki/Socket)
+    * [WebRequest](https://github.com/ScarletsFiction/Scarlets/wiki/WebRequest)
