@@ -31,5 +31,7 @@ Crypto::decrypt(encryptedText, pass=false, cipher=false, mask=false);
 ```
 
 ```php
-$data = Crypto::decrypt('hello', 'secretcode');
+$data = Crypto::decrypt('Tst2nVw4sDMB5M5jwwSPiTp+Olh4QTRhek55YnF6VFdPUURYa1ZKbHc9PQ==', 'secretcode');
+// Output:
+// hello
 ```
