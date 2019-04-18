@@ -1,4 +1,8 @@
 If you want to use the console feature, you need to defined your commands on`/routes/console.php`.
+You may need to import this feature on top of your code.
+```php
+use \Scarlets\Console;
+```
 
 ### Define command
 ```php
