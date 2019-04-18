@@ -1,57 +1,84 @@
-## WebRouter
-This webrouter will help you route any URL Request<br>
-All route should be placed on `/routes/` folder
+You may need to import this feature on top of your code.
+```php
+use Scarlets\Route;
+use Scarlets\Route\Serve;
+```
+
+All router should be placed on `/routes/` folder<br>
 The router priority is:
 1. status.php (HTTP status)
 2. api.php (API Router)
 3. web.php (Web Router)
 
-### Route by Request Method
-> Route::get(pattern, callback, options='');
-The accepted request method are `get`, `post`, `delete`, `put`, `options`.
-
-The allowed match pattern are started with parameter index<br>
-And followed by:
-1. `:` (Regex)
-2. `?` (Optional)
-
-The parameter index for example below is `0` and the regex `[A-Za-z]+`
+### Force HTTPS
+Redirect user to https protocol
 ```php
+Route::forceSecure();
+```
+
+### HTTP Status Route
+This feature will help you to define returned data when any HTTP status was happened.
+```php
+Route::status($code, $callable);
+
+# Example
+Route::status(404, function(){
+    return Serve::end("404 not found");
+});
+```
+
+### Route by Request Method
+When you're using the router, you can define your match pattern.<br>
+The match are started with the index parameter<br>
+And followed by:
+ - `:` (Regex Pattern)
+ - `?` (Optional Pattern)
+
+So it would be like:
+ - `/user/{0}/home`
+ - `/quiz/{0?}` 
+ - `/name/{0:[A-Za-z]+}`
+
+The zero `0` means it should be passed to the first parameter of callable function..
+
+Or you could also match all path like below
+Route::get('/user/{*}', function($all){
+    /* ... */
+});
+
+### Routing Request
+The available route in this library is
+ - get
+ - post
+ - delete
+ - put
+ - options
+ - any (This route match any method)
+
+```php
+Route::get($url, $callable, $middleware = false);
+
+# Example
+# The parameter index for example below is `0` and the regex `[A-Za-z]+`
 Route::get('/text/{0:[A-Za-z]+}', function($text = ['world']){
     // Serve::raw("Hello, $text[0]");
     return "Hello, $text[0]";
 });
 ```
 
-### Serve views
-The views folder are located on `/resources/views/` folder
-> Serve::view(file, parameter);
-
+You could also routing with your own HTTP method.
 ```php
-Route::get('/', function(){
-    Serve::view('hello', ['message' => 'World']);
-}, 'name:home');
+Route::method($method, $url, $callable, $middleware = false);
 ```
-
-You can easily access the `message` parameter from target views like below
-```php
-<p class="msg"> <?= $message ?> </p>
-```
-
-or maybe obtaining `POST, GET` request with
-```php
-<p class="msg"> <?= $p['anything'] ?> </p>
-<p class="msg"> <?= $q::post('anything') ?> </p>
-```
-
-If you're using frontend MVW framework, you can obtain dynamic view only by set `isStatic` to true for static view.
 
 ### Namespace Router group
-> Route::namespace(namespace, callback);
+When you have deep namespace for your project<br>
+you can use this feature to simplify the usage.<br>
+Having nested function with other routing feature is also allowed.
 
 ```php
 Route::namespaces('App\Http\Controllers', function(){
-    // Class controller at "App\Http\Controllers" Namespace
+    // Inside this scope the namespace is "App\Http\Controllers"
 
     // Call 'route' function on "User\Home" Class
     Route::get('/user/{0}', 'User\Home::route');
@@ -59,7 +86,7 @@ Route::namespaces('App\Http\Controllers', function(){
 ```
 
 ### URL Prefix group
-> Route::prefix(prefix, callback);
+Define URL prefix for every router inside the function scope.
 
 ```php
 Route::prefix('admin', function(){
@@ -73,20 +100,8 @@ Route::prefix('admin', function(){
 });
 ```
 
-### Router name group
-> Route::name(name, callback);
-
-```php
-Route::name('list', function(){
-    Route::get('users', function(){
-        // Route assigned name "list.users"
-        Serve::raw("User List");
-    }, 'name:users');
-});
-```
-
 ### Domain Router
-> Route::domain(domain, callback);
+
 
 ```php
 Route::domain('{0}.framework.test', function($domain){
@@ -97,7 +112,8 @@ Route::domain('{0}.framework.test', function($domain){
 ```
 
 ### Middleware Router group
-> Route::domain(domain, callback);
+This will be useful if you have a block of route.<br>
+Maybe like routes for logged in user or limited page request.
 
 ```php
 Route::middleware('limit:2,60', function(){
@@ -105,14 +121,18 @@ Route::middleware('limit:2,60', function(){
         Serve::raw("Limited request");
     });
 });
+```
 
-// Or you could also set the middleware from request method's router
-Route::get('limit', function(){
+You could also set the middleware from request method's router
+```php
+Route::get('/limited/page', function(){
     Serve::raw("Limited request");
 }, 'limit:2,60');
 ```
 
 ### Registering middleware for router
+It's better if you define the Middleware in `/app/Middleware.php`. Instead of manually adding like below. The code below is just an example.
+
 ```php
 Route\Middleware::$register['limit'] = function($request = 2, $seconds = 30){
     $total = Cache::get('request.limit', 0);
