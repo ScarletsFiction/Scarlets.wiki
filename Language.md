@@ -1,4 +1,4 @@
-You may need to assign the namespace to the top of your code
+You may need to import this feature on top of your code.
 ```php
 use \Scarlets\Library\Language;
 ```
