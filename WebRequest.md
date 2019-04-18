@@ -1,4 +1,4 @@
-You may need to assign the namespace to the top of your code
+You may need to import this feature on top of your code.
 ```php
 use \Scarlets\Library\WebRequest;
 ```
@@ -6,7 +6,7 @@ use \Scarlets\Library\WebRequest;
 ### loadURL
 Web Request with curl extension
 ```php
-WebRequest::loadURL($url, $options=null)
+WebRequest::loadURL($url, $options = null)
 ```
 
 `url` can also be an array if you would like to do parallel request in a time.
@@ -34,9 +34,10 @@ WebRequest::giveFiles($filePath, $fileName = null)
 ```
 
 ### download
-Download file from other server to local file
+Download file from other server to local file.<br>
+Multiple file download also supported.
 ```php
-WebRequest::download($assocArray, $options=null)
+WebRequest::download($assocArray, $options = null)
 
 // Example:
 WebRequest::download([$fromURL => $toPath], [
@@ -53,7 +54,7 @@ WebRequest::contentSize($url);
 ### receiveFile
 Receive uploaded file from client browser to this server
 ```php
-WebRequest::receiveFile($field, $dirPath, $allowedExt, $fileName='');
+WebRequest::receiveFile($field, $dirPath, $allowedExt, $fileName = null);
 
 // Example
 <input name="myFile" type="file">
