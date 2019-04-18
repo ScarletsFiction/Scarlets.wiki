@@ -1,8 +1,10 @@
-The user defined command are editable on `/routes/console.php`<br>
+If you want to use the console feature, you need to defined your commands on`/routes/console.php`.
 
 ### Define command
-> Console::command(pattern, callback, info='');
 ```php
+Console::command($pattern, $callback, $info = '');
+
+# Example
 Console::command('echo {*}', function($message){
     echo($message);
 });
@@ -11,6 +13,7 @@ Console::command('echo {*}', function($message){
 ### Use invisible writting
 > Console::hiddenInput();
 ```php
+# Example
 Console::command('input', function(){
     echo("Type something invisible: ");
     print_r("Result: ".Console::hiddenInput());
@@ -18,17 +21,24 @@ Console::command('input', function(){
 ```
 
 ### Change text color
-> Console::chalk(text, color);
 ```php
+Console::chalk($text, $color);
+
+// The color can be either:
+//    black, red, green, yellow,
+//    blue, magenta, cyan
+
+# Example
 Console::command('echo {*}', function($message){
     echo(Console::chalk("Computer> $message", 'yellow'));
 });
 ```
 
 ### Match more pattern
-> Console::args(pattern, callback);
-
 ```php
+Console::args($pattern, $callback);
+
+# Example
 Console::command('echo {*}', function($all){
     Console::args('{0} {1}', function($name, $message){
         echo("$name> $message");
@@ -41,8 +51,10 @@ Console::command('echo {*}', function($all){
 ```
 
 ### Adding help section
-> Console::help(text, color);
 ```php
+Console::help($name, $callback = 'or text');
+
+# Example
 Console::help('echo', "Type 'echo (anything here)' to get echo back.");
 ```
 
@@ -53,15 +65,25 @@ Console::clear();
 
 ### Check if running on console
 ```php
+// Check if the framework was turned on interactive CLI
+\Scarlets::$interactiveCLI === true;
+
+// Check if the framework was turned on the console feature
+\Scarlets::$isConsole === true;
+
+// Check if the script is started from shell/cli
 Console::isConsole() === true;
 ```
 
-### Obtain registered console command
-```php
-Console::collection();
-```
-
 ### Arrange result as a table on console
+This will help you to create table for your data.
 ```php
-Console::table(array);
+Console::table($array);
+
+# Example
+Console::table([
+    ['No', 'Name', 'Email'],
+    [1, 'Alex', 'alex@mail.com'],
+    [2, 'Brian', 'brian@yahoo.com']
+]);
 ```
