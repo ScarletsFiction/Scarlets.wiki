@@ -1,4 +1,4 @@
-You may need to assign the namespace to the top of your code
+You may need to import this feature on top of your code.
 ```php
 use \Scarlets\Library\Crypto;
 ```
@@ -12,7 +12,7 @@ And the available cipher are listed on [php documentation](http://php.net/manual
 
 ### encrypt
 ```php
-Crypto::encrypt(text, pass=false, cipher=false, mask=false);
+Crypto::encrypt($text, $pass=false, $cipher=false, $mask=false);
 ```
 
 Set the mask parameter to true if you want to encode any symbol<br>
@@ -20,18 +20,18 @@ to text. Make sure you have change default `crypto_mask`<br>
 on the configuration to improve security.
 
 ```php
-$data = Crypto::encrypt('hello', 'secretcode', false, false);
+$data = Crypto::encrypt('hello', 'secretcode');
 // Output:
-// Tst2nVw4sDMB5M5jwwSPiTp+Olh4QTRhek55YnF6VFdPUURYa1ZKbHc9PQ==
+// Tst2nVwwwSPiTp+Olh4QTRdKbHc9PQ==
 ```
 
 ### decrypt
 ```php
-Crypto::decrypt(encryptedText, pass=false, cipher=false, mask=false);
+Crypto::decrypt($encryptedText, $pass=false, $cipher=false, $mask=false);
 ```
 
 ```php
-$data = Crypto::decrypt('Tst2nVw4sDMB5M5jwwSPiTp+Olh4QTRhek55YnF6VFdPUURYa1ZKbHc9PQ==', 'secretcode');
+$data = Crypto::decrypt('Tst2nVwwwSPiTp+Olh4QTRdKbHc9PQ==', 'secretcode');
 // Output:
 // hello
 ```
