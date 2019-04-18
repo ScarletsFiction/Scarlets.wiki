@@ -19,7 +19,7 @@ Socket::create('localhost', 8000, function($socketResource, $data){
 ```
 
 ### simple
-This function will open new socket server than able<br>
+This function will open new socket server that able<br>
 to process single request at the a time.
 ```php
 Socket::simple($address, $port, $readCallback)
