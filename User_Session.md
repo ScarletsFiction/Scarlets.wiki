@@ -1,7 +1,8 @@
 You may need to import this feature on top of your code.
-
+```php
 use \Scarlets\Library\User\Session;
-The session configuration are stored on /config/session.php.
+```
+The session configuration are stored on `/config/session.php`.
 
 This feature is supposed for handling user session who was accessing the website server. The session can be saved inside the client browser using cookies or server database.
 
