@@ -12,57 +12,60 @@ The default credential can be set with `cache_storage` and you will need to conn
 $cache = Cache::connect($credential=null);
 ```
 
-### get
-```php
-$cache::get($key, $defaultValue=null);
-```
-
-The example below will return data from `timestamp` key<br>
-but if the key was not found or expired, then it will return<br>
-default value.
-
-```php
-$data = Cache::get('timestamp', 0);
-```
-
 ### set
+You can assign any data in the cache.<br>
+Maybe like array, string, object, but not function.
+
 ```php
-$cache::set($key, $value, $seconds=0);
+$cache->set($key, $value, $seconds=0);
+
+// Example: set timestamp that will expire in 20 seconds
+$data = $cache->set('timestamp', time(), 20);
 ```
 
-The example below will set `time()` on timestamp key<br>
-and expired after 20 second.
+### get
+When you have any data in the cache, you can obtain the data with it's key.
 
 ```php
-$data = $cache::set('timestamp', time(), 20);
+$cache->get($key, $defaultValue=null);
+
+// Example: obtain timestamp, or return 0 if the
+// cache was not found or expired
+$data = Cache->get('timestamp', 0);
 ```
 
 ### has
+The returned value will be either `true` or `false`.<br>
+If the cache was already expired it will return false.
+
 ```php
-$cache::has($key);
+$cache->has($key);
 ```
-The returned value will be either `true` or `false`. If the cache was already expired it will return false.
 
 ### pull
+This function is similar to `get`.<br>
+But after you pulled the data, the cache will immediately removed.
+
 ```php
-$cache::pull($key, $default=null);
+$cache->pull($key, $default=null);
 ```
-This function is similar to `get`. But after you pulled the data, the cache will immediately removed.
 
 ### forget
 ```php
-$cache::forget($key);
+$cache->forget($key);
 ```
 By using forget, it will force expiration of a key and remove associated data about it.
 
 ### flush
-```php
-$cache::flush($key='*');
-```
 Flushing cache will remove all available cache.
+```php
+$cache->flush($key='*');
+```
 
 ### extendTime
+This feature will help you extend time of a key.<br>
+But if the key was already expired this function will return false.
+
 ```php
-$cache::extendTime($key, $seconds);
+$cache->extendTime($key, $seconds);
 ```
-This feature will help you extend time of a key, but if the key was already expired this function will return false.
