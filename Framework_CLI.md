@@ -16,6 +16,7 @@ Below are build-in CLI commands from the framework. You can also access this inf
 | serve _`{help}`_ | Start build-in webserver |
 | upgrade _`{rollback}`_| Upgrade the framework and backup the old version |
 | maintenance _`{on/off}`_ | Set the website to maintenance mode |
+| schedule _`{help}`_ | Control scheduled task |
 | cls | Clear console output |
 | help | Open this help section |
 | exit | Exit from CLI mode |
