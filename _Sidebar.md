@@ -1,6 +1,7 @@
   * [Framework](https://github.com/ScarletsFiction/Scarlets/wiki)
     * [Event](https://github.com/ScarletsFiction/Scarlets/wiki/Framework_Event)
     * [Log](https://github.com/ScarletsFiction/Scarlets/wiki/Framework_Log)
+    * [CLI](https://github.com/ScarletsFiction/Scarlets/wiki/Framework_CLI)
   * [Console](https://github.com/ScarletsFiction/Scarlets/wiki/Console)
   * [Router](https://github.com/ScarletsFiction/Scarlets/wiki/Router)
   * [Serve](https://github.com/ScarletsFiction/Scarlets/wiki/Serve)
