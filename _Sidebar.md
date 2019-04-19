@@ -5,6 +5,7 @@
   * [Router](https://github.com/ScarletsFiction/Scarlets/wiki/Router)
   * [Serve](https://github.com/ScarletsFiction/Scarlets/wiki/Serve)
   * Library
+    * [API](https://github.com/ScarletsFiction/Scarlets/wiki/API)
     * [Cache](https://github.com/ScarletsFiction/Scarlets/wiki/Cache)
     * [Crypto](https://github.com/ScarletsFiction/Scarlets/wiki/Crypto)
     * [Database](https://github.com/ScarletsFiction/Scarlets/wiki/Database)
