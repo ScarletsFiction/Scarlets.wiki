@@ -4,7 +4,7 @@ use \Scarlets\Library\User\Session;
 ```
 The session configuration are stored on `/config/session.php`.
 
-This feature is supposed for handling user session who was accessing the website server. The session can be saved inside the client browser using cookies or server database. When you're using this library, it will automatically add `users` table on the database if not exist.
+This feature is supposed for handling user session who was accessing the website server. The session can be saved inside the client browser using cookies or server database. When you're using this library, it will automatically add `sessions` table on the database if not exist.
 
 **It's better for not using the build-in server when using this feature.**
 
