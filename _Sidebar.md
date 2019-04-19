@@ -1,13 +1,9 @@
   * [Framework](https://github.com/ScarletsFiction/Scarlets/wiki)
     * [Event](https://github.com/ScarletsFiction/Scarlets/wiki/Framework_Event)
     * [Log](https://github.com/ScarletsFiction/Scarlets/wiki/Framework_Log)
-  * Extends
-    * [Arrays](https://github.com/ScarletsFiction/Scarlets/wiki/Extend_Arrays)
-    * [Strings](https://github.com/ScarletsFiction/Scarlets/wiki/Extend_Strings)
   * [Console](https://github.com/ScarletsFiction/Scarlets/wiki/Console)
   * [Router](https://github.com/ScarletsFiction/Scarlets/wiki/Router)
   * [Serve](https://github.com/ScarletsFiction/Scarlets/wiki/Serve)
-  * [Language](https://github.com/ScarletsFiction/Scarlets/wiki/Language)
   * Library
     * [Cache](https://github.com/ScarletsFiction/Scarlets/wiki/Cache)
     * [Crypto](https://github.com/ScarletsFiction/Scarlets/wiki/Crypto)
@@ -16,4 +12,12 @@
       * [LocalFile](https://github.com/ScarletsFiction/Scarlets/wiki/FileSystem_LocalFile)
       * [RemoteFile](https://github.com/ScarletsFiction/Scarlets/wiki/FileSystem_RemoteFile)
     * [Socket](https://github.com/ScarletsFiction/Scarlets/wiki/Socket)
+    * User
+      * [Auth](https://github.com/ScarletsFiction/Scarlets/wiki/User_Auth)
+      * [AccessToken](https://github.com/ScarletsFiction/Scarlets/wiki/User_AccessToken)
+      * [Session](https://github.com/ScarletsFiction/Scarlets/wiki/User_Session)
     * [WebRequest](https://github.com/ScarletsFiction/Scarlets/wiki/WebRequest)
+  * Extends
+    * [Arrays](https://github.com/ScarletsFiction/Scarlets/wiki/Extend_Arrays)
+    * [Strings](https://github.com/ScarletsFiction/Scarlets/wiki/Extend_Strings)
+  * [Language](https://github.com/ScarletsFiction/Scarlets/wiki/Language)
