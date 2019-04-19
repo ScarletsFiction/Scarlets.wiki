@@ -17,7 +17,7 @@ Route::forceSecure();
 ```
 
 ### HTTP Status Route
-This feature will help you to define returned data when any HTTP status was happened. The status code of `0` is used if the maintenance mode is turned on.
+This feature will help you to define returned data when any HTTP status was happened.
 ```php
 Route::status($code, $callable);
 
@@ -26,7 +26,8 @@ Route::status(404, function(){
     Serve::end("404 Not Found");
 });
 
-Route::status(0, function(){
+Route::status(503, function(){
+    # return true; // This will allow user to bypass maintenance message
     Serve::end("System Maintenance");
 });
 ```
