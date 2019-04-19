@@ -2,10 +2,13 @@ You may need to import this feature on top of your code.
 ```php
 use \Scarlets\Library\User\Session;
 ```
+**It's better for not using the framework's build-in server**
+
 The session configuration are stored on `/config/session.php`.<br>
 This feature is supposed for handling user session who was accessing the website server. The session can be saved inside the client browser using cookies or server database. When you're using this library, it will automatically add `sessions` table on the database if not exist.
 
 | Column | Description |
+|---|---|
 | id | Session ID to maintain data relation |
 | session | Text ID of this session |
 | data | JSON encoded data of this session |
@@ -15,8 +18,6 @@ This feature is supposed for handling user session who was accessing the website
 | last_access_time | Last access timestamp |
 | last_created | Timestamp when this was created |
 | blocked | Is user session blocked? |
-
-**It's better for not using the framework's build-in server**
 
 ## Initialize Session Handler
 When you're using this feature, this will automatically being initialized by the framework. After the session was initialized, the data from database and client side session data will be loaded.
