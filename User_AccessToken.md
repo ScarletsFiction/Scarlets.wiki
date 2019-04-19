@@ -36,7 +36,7 @@ AccessToken::create(1, 'H8^0b D(@.;{', [
 ]);
 ```
 
-You can define your own PermissionID somewhere on your Application. The `$userData` is required, and `permissions` can also be `|*|` if the user has any permission.
+The AccessToken will only valid in one day. You can define your own PermissionID somewhere on your Application. The `$userData` is required, and `permissions` can also be `|*|` if the user has any permission.
 
 ## Parsing AccessToken
 If you already have the user access token you can parse and validate it like below.
