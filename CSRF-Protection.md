@@ -1,6 +1,6 @@
 CSRF Protection is important to protect user from unexpected request because the user was redirected from malicious website to your API access. For the example you have an API for sending money and it's doesn't have CORS for it, the malicious website will redirect your user and bringing valid data to your API and it's getting processed because the user session on the cookies are valid.
 
-That's why you will need to put CSRFToken for every request that need to be secured and validate it on the server.
+That's why you will need to put CSRFToken for every request that need to be secured and validate it on the server. The CSRF token is containing `a-z, A-Z, 0-9, and symbols`, it has around 90 character sample and would be combined into 30~40 character. It would be difficult to be guessed.
 
 You may need to import this feature on top of your code.
 ```php
@@ -32,4 +32,11 @@ If you want to use the user session for accessing API, this should be checked be
 ```php
 if(CSRF::isRequestValid() === false)
    die("We can't validate your request");
+```
+
+## Regenerate CSRF token
+Usually we just need to generate the token one time, but if you don't like to reuse same token for every validation you can regenerate it. When you regenerate the token, it would consume a little resource to update your client's cookie and old CSRF token will be invalidated.
+```php
+if(CSRF::isRequestValid() === true)
+    CSRF::regenerate();
 ```
