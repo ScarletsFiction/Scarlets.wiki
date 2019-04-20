@@ -10,6 +10,7 @@
     * [API](https://github.com/ScarletsFiction/Scarlets/wiki/API)
     * [Cache](https://github.com/ScarletsFiction/Scarlets/wiki/Cache)
     * [Crypto](https://github.com/ScarletsFiction/Scarlets/wiki/Crypto)
+    * [CSRF Protection](https://github.com/ScarletsFiction/Scarlets/wiki/CSRF-Protection)
     * [Database](https://github.com/ScarletsFiction/Scarlets/wiki/Database)
     * FileSystem
       * [LocalFile](https://github.com/ScarletsFiction/Scarlets/wiki/FileSystem_LocalFile)
