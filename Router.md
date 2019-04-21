@@ -23,12 +23,12 @@ Route::status($code, $callable);
 
 # Example
 Route::status(404, function(){
-    Serve::end("404 Not Found");
+    Serve::raw("404 Not Found");
 });
 
 Route::status(503, function(){
     # return true; // This will allow user to bypass maintenance message
-    Serve::end("System Maintenance");
+    Serve::raw("System Maintenance");
 });
 ```
 
