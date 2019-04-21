@@ -14,7 +14,18 @@ The example below can be used if you want to make an internal API request, but i
  - HTTP header `CSRFToken: xx`
 
 ```html
-<script>var CSRF = <?= CSRF::$token ?></script>
+<input id="CSRFToken" type="hidden" value="<?= $csrf::$token ?>">
+<script>
+    $.ajax({
+        url: "/api/chat",
+        data: { message:'hello' },
+        type: "GET",
+        beforeSend: function(xhr){
+            xhr.setRequestHeader('CSRFToken', CSRFToken.value);
+        },
+        success: function(){alert('Success!');}
+    });
+</script>
 ```
 
 ## Create hidden input for form data
