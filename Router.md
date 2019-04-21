@@ -41,15 +41,17 @@ And followed by:
 
 So it would be like:
  - `/user/{0}/home`
- - `/quiz/{0?}` 
- - `/name/{0:[A-Za-z]+}`
+ - `/quiz/{0?}` <- _optional pattern_
+ - `/name/{0:[A-Za-z]+}` <- _regex pattern_
 
 The zero `0` means it should be passed to the first parameter of callable function..
 
 Or you could also match all path like below
+```php
 Route::get('/user/{*}', function($all){
     /* ... */
 });
+```
 
 ### Routing Request
 The available route in this library is
@@ -58,6 +60,7 @@ The available route in this library is
  - delete
  - put
  - options
+ - match (custom method)
  - any (This route match any method)
 
 ```php
