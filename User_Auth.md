@@ -24,9 +24,13 @@ Auth::register($data);
 # Example
 API::obtain($data, ['username', 'name', 'password', 'email']);
 $msg = Auth::register($data);
-if(is_int($msg) === true) // new UserID was returned
-    // $msg == UserID
-else die($msg); // Returning error message
+
+// new UserID was returned
+if(is_int($msg) === true)
+    # $msg == UserID
+
+// Returning error message
+else die($msg);
 ```
 
 ### Handle user login
@@ -37,12 +41,15 @@ Auth::login($data, $where = false, $beforeVerify = false, $onSuccess = false);
 # Example
 API::alias($data, ['username', 'password', 'email'=>'username']);
 Auth::login($data, ['blocked'=>0], function($row){
-    // Before verifying password
+    // Called before verifying password
+
     $row == ['user_id'=>0, 'password'=>'', 'username'=>'']
-    // Returning true value will block login
+
+    // return true; <- block login
 }, function($row){
-    // After the login was success
-    // Returning true value will not save current session
+    // Called after the login was success
+
+    // return true; <- don't save current session to database/cookie
 });
 ```
 
