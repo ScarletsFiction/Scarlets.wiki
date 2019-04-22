@@ -20,7 +20,7 @@ This feature is supposed for handling user session who was accessing the website
 | blocked | Is user session blocked? |
 
 ## Initialize Session Handler
-When you're using this feature, this will automatically being initialized by the framework. After the session was initialized, the data from database and client side session data will be loaded.
+When you're using this feature, this will automatically being initialized by the framework. After the session was initialized, the data from database and client side session data will be loaded. And when the PHP was done (on shutdown event), it will automatically being saved to the database and client browser.
 ```php
 Session::$sify = []; // From Client
 Session::$data = []; // From Database
