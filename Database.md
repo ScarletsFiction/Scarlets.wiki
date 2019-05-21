@@ -47,7 +47,7 @@ $myDatabase->onTableMissing('users', function(){
 | &, | (array) True if all value exist in comma separated list|
 | !&, | (array) True if all value not exist in comma separated list|
 | LENGTH(<, >, <=, >=) | Return row that have some text length in the column |
-| REGEXP | Use regex search `['name[REGEXP]'=>'alex|jason|loki']` |
+| REGEXP | Use regex search `['name[REGEXP]'=>'alex\|jason\|loki']` |
 | LIMIT | Limit returned value `['LIMIT'=>1]` or `['LIMIT'=>[$page, $length]]` |
 | ORDER | Order rows based on column `['ORDER'=>['time'=>'DESC']]` |
 | AND | And condition `['AND'=>['name'=>'alex', 'age'=>[34, 29]]]` |
