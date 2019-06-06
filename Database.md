@@ -11,6 +11,12 @@ $myDatabase->debug = 'log'; // Log to error.log
 $myDatabase->lastQuery; // Will have value if debug === true
 ```
 
+This library can be used with Redis as a structured database.<br>
+But if you want to do data searching, I recommend using SQL instead of Redis.<br>
+> Some feature may not available/different on Redis.
+
+![alt text](https://raw.githubusercontent.com/ScarletsFiction/Scarlets/master/images/sql_query.png)
+
 ### Transaction
 Start a database transaction
 ```php
@@ -42,6 +48,8 @@ $myDatabase->onTableMissing('users', function(){
 | >= | More than or Equal |
 | < | Less than |
 | <= | Less than or Equal |
+| >< | Between 2 value |
+| <> | Not between 2 value |
 | , | (single,array) True if a value exist in comma separated list |
 | !, | (single,array) True if a value not exist in comma separated list|
 | &, | (array) True if all value exist in comma separated list|
