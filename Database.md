@@ -15,6 +15,10 @@ This library can be used with Redis as a structured database.<br>
 But if you want to do data searching, I recommend using SQL instead of Redis.<br>
 > Some feature may not available/different on Redis.
 
+**Using Redis as database may not work on some update.<br>
+This is because further performance optimization that need to change database structure.<br>
+You can safely use Redis as your database after this notice was removed.**
+
 ![alt text](https://raw.githubusercontent.com/ScarletsFiction/Scarlets/master/images/sql_query.png)
 
 ### Transaction
