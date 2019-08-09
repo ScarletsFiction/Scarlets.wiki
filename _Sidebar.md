@@ -25,3 +25,4 @@
     * [Arrays](https://github.com/ScarletsFiction/Scarlets/wiki/Extend_Arrays)
     * [Strings](https://github.com/ScarletsFiction/Scarlets/wiki/Extend_Strings)
   * [Language](https://github.com/ScarletsFiction/Scarlets/wiki/Language)
+  * [Unit Test](https://github.com/ScarletsFiction/Scarlets/wiki/Unit_Test)
