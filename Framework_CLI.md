@@ -19,4 +19,5 @@ Below are build-in CLI commands from the framework. You can also access this inf
 | schedule _`{help}`_ | Control scheduled task |
 | cls | Clear console output |
 | help | Open this help section |
+| test | Start unit testing |
 | exit | Exit from CLI mode |
