@@ -4,6 +4,7 @@
     * [Log](https://github.com/ScarletsFiction/Scarlets/wiki/Framework_Log)
     * [Schedule](https://github.com/ScarletsFiction/Scarlets/wiki/Framework_Schedule)
   * [Console](https://github.com/ScarletsFiction/Scarlets/wiki/Console)
+    * [ProgressBar](https://github.com/ScarletsFiction/Scarlets/wiki/Console_ProgressBar)
   * [Router](https://github.com/ScarletsFiction/Scarlets/wiki/Router)
   * [Serve](https://github.com/ScarletsFiction/Scarlets/wiki/Serve)
   * Library
