@@ -31,6 +31,8 @@ for($i=0; $i <= 100; $i++){
 }
 ```
 
+![cli_progress_bar](https://user-images.githubusercontent.com/11073373/62832230-61c42f80-bc55-11e9-8ff2-f7f4312183eb.gif)
+
 ## Modify bar style
 There are 3 customizable part for the bar design:
  - Completed bar
@@ -39,8 +41,6 @@ There are 3 customizable part for the bar design:
 
 Every part can be designed with Console::style and with custom symbol.<br>
 These part already have default design, so you don't need to customize it if you prefer.
-
-![](https://raw.githubusercontent.com/ScarletsFiction/Scarlets/master/images/cli_progress_bar.gif)
 
 ### Completed bar
 The first parameter can be the custom character and leave the second parameter empty.<br>
@@ -75,8 +75,27 @@ These property is defined by default and can be edited if you prefer.
 |---|---|---|
 | endOfLine | End of line character | `"\n"` |
 | barLength | Bar's default character length | 26 |
+| manual | If you set this to true, calling `$bar->update` will return the bar itself | false |
 
 Example:
 ```php
 $bar->barLength = 30;
 ```
+### Let's play around
+After you know how to use this feature you will know how to use them.
+```php
+\Scarlets\Console::customStyle([
+  'r1'=>[
+    'replacement'=>["⠁","⠅","⠌","⠔","⡑","⠡","⠣","⠘","⠥","⠱","⢎"]
+  ],
+  'r2'=>[
+    'replacement'=>["⣝","⣫","⣽","⣵","⣯","⣭","⣪","⢾","⢻","⣿","⢷"]
+  ],
+]);
+
+$bar->setWaitingStyle("<r1/>");
+$bar->setProgressStyle("🍎"); // Try it with apple on your try
+$bar->setCompletedStyle('<cyan>%s</cyan>', "<r2/>");
+```
+
+![1565461199224](https://user-images.githubusercontent.com/11073373/62832210-232e7500-bc55-11e9-81b8-217ef32c00f5.gif)
