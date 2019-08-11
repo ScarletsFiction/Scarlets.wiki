@@ -1,6 +1,6 @@
 Using Unit Test is pretty simple, all you need is just add a PHP file inside `/tests` folder.<br>
 
-![](https://raw.githubusercontent.com/ScarletsFiction/Scarlets/master/images/unit_test.png)
+![unit_test](https://user-images.githubusercontent.com/11073373/62832318-77862480-bc56-11e9-8484-dfec81f77b5d.png)
 
 ### Note
 In this folder you can add as many file as you want for testing.<br>
