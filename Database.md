@@ -19,7 +19,7 @@ But if you want to do data searching, I recommend using SQL instead of Redis.<br
 This is because further performance optimization that need to change database structure.<br>
 You can safely use Redis as your database after this notice was removed.**
 
-![alt text](https://raw.githubusercontent.com/ScarletsFiction/Scarlets/master/images/sql_query.png)
+![sql_query](https://user-images.githubusercontent.com/11073373/62832304-5b828300-bc56-11e9-9004-a3d9fd9853f4.png)
 
 ### Transaction
 Start a database transaction
@@ -140,7 +140,7 @@ Scarlets\Extend\Arrays::sortWithReference($data, 'user_id', $ids);
 // Do something with $data
 ```
 
-![alt text](https://raw.githubusercontent.com/ScarletsFiction/Scarlets/master/images/predict_database.png)
+![predict_database](https://user-images.githubusercontent.com/11073373/62832302-59202900-bc56-11e9-9b56-3894118fed47.png)
 
 ### Insert row
 Insert row to table
