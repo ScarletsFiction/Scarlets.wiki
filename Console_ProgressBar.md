@@ -82,7 +82,6 @@ Example:
 $bar->barLength = 30;
 ```
 ### Let's play around
-After you know how to use this feature you will know how to use them.
 ```php
 \Scarlets\Console::customStyle([
   'r1'=>[
