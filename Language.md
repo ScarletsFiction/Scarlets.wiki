@@ -28,7 +28,10 @@ This feature also available when you serving using `Serve::view`.
 I recommend you to turn on PHP's opcache feature to avoid reparsing the language file, this method is better than using JSON as language file. But if you want to convert/extract your language from the PHP script, you can encode the PHP's array from Console like below.
 
 ```php
-$json = json_encode(Language::$loaded);
+$json = json_encode(Language::load('en'));
+
+// Or only load single language file '/resources/lang/en/time.php'
+Language::load('en', 'time');
 ```
 
 You could also create a language server for ScarletsFrame's `sf.language` by building your custom API.
