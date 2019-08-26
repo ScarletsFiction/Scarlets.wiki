@@ -8,10 +8,11 @@ And the languages files are located on `/resources/lang/`.<br>
 
 ### get
 ```php
-Language::get($key, $values = [], $languageID='')
+Language::get($key, $values = [], $languageID='');
+Language::$default = 'en';
 
 // Example
-$text = Language::get('time.current_date', [date('d M Y')], 'en');
+$text = Language::get('time.current_date', ['date'=>date('d M Y')]);
 ```
 
 This feature also available when you serving using `Serve::view`.
@@ -19,7 +20,15 @@ This feature also available when you serving using `Serve::view`.
 ```php
 <div class="my-view-template">
   <span class="description">
-    <?= $lang::get('time.current_date', [date('d M Y')], 'en') ?>
+    <?= $lang::get('time.current_date', ['date'=>date('d M Y')], 'en') ?>
   </span>
 </div>
 ```
+
+If you want to convert/extract your language from the PHP script, you can encode the PHP's array from Console like below.
+
+```php
+$json = json_encode(Language::$loaded);
+```
+
+You could also create a language server for ScarletsFrame's `sf.language` by building your custom API.
