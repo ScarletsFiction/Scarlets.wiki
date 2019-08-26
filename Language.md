@@ -25,7 +25,7 @@ This feature also available when you serving using `Serve::view`.
 </div>
 ```
 
-If you want to convert/extract your language from the PHP script, you can encode the PHP's array from Console like below.
+I recommend you to turn on PHP's opcache feature to avoid reparsing the language file, this method is better than using JSON as language file. But if you want to convert/extract your language from the PHP script, you can encode the PHP's array from Console like below.
 
 ```php
 $json = json_encode(Language::$loaded);
