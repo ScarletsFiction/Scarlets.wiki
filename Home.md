@@ -8,6 +8,15 @@ style. For best performance it's good for using Procedural Programming style, bu
 
 ## Simplicity
 If you write your code in */app* folder, you could easily refer it scope with `/App/Subfolder/YourFileNamespace` without using `require` or `include` anymore. There also an example on this repository if you still unsure.<br>
+<br>
+If you installed this framework without composer and just installed library with composer, make sure you uncomment
+```php
+// require "../vendor/autoload.php";
+
+// into
+require "vendor/autoload.php";
+```
+in `/root.php`
 
 ## Feature
 This framework also have build-in server so you don't need to use Nginx or Apache, but I still recommend to use Nginx because it's only for testing only.<br>
