@@ -19,12 +19,18 @@ require "vendor/autoload.php";
 in `/root.php`
 
 ## Feature
-This framework also have build-in server so you don't need to use Nginx or Apache, but I still recommend to use Nginx because it's only for testing only.<br>
+This framework also have build-in server so you don't need to use Nginx or Apache for development purpose. In production mode I highly recommend to use Nginx because the PHP thread will be cleared after use by a user and can avoid conflict. Enabling Opcache also recommended to reduce PHP file parsing.<br>
 
 Instead of that, there are some extended feature that this framework offer.<br>
  - Easy and customizable command line interface
  - Many set of functions that can being called easily
  - Build-in Web API, AccessToken and Authorization
+ - Additional security to avoid path climbing, SQL Injection
+ - Auto load required script and easy use of namespace from the `/app` folder
+ - Designed to be combined with the Scarlets's [frontend framework](https://github.com/ScarletsFiction/ScarletsFrame)
+   - As a template/language server (`sf.lang`)
+   - Dynamic Routing (`sf.views`)
+   - Easy API call (`sf.API`)
  - And much more
 
 ## Contribute
