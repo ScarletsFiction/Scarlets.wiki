@@ -38,6 +38,8 @@ Socket::ping($domain, $port=80)
 
 ### getIPAddress
 Get array of IP address that available on the current machine.
+
+`This function may be migrated to other library on the future.`
 ```php
 Socket::getIPAddress();
 ```
