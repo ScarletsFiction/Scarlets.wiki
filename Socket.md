@@ -35,3 +35,8 @@ Socket::simple('localhost', 8000, function($socketResource, $data){
 ```php
 Socket::ping($domain, $port=80)
 ```
+
+### getIPAddress
+```php
+Socket::getIPAddress()
+```
