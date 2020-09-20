@@ -102,7 +102,7 @@ Serve::view($path, $values = [], $isMVW = true);
 ### Send data to ScarletsFrame route handler
 If you're using ScarletsFrame, you're able to pass data to the route handler's special data listener.
 ```php
-Serve::special([
+Serve::routeData([
     'key'=>'value'
 ]);
 ```
