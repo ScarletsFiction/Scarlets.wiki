@@ -9,7 +9,8 @@ On windows `C:\windows\system32\drivers\etc\hosts`, on Linux `/etc/hosts`.
 
 ## Apache
 When using Apache you should add a new Virtual Host.
-On Laragon: `C:/laragon/etc/apache2/sites-enabled/_.conf`
+Laragon: `C:/laragon/etc/apache2/sites-enabled/_.conf`
+XAMPP: `C:/xampp/apache/conf/extra/httpd-vhosts.conf`
 ```xml
 <VirtualHost *:80>
     DocumentRoot "D:/YourProjectFolder/public"
