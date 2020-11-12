@@ -1,5 +1,12 @@
 To install the framework please follow [this instruction](https://github.com/ScarletsFiction/Scarlets#installation-instruction).
 
+-------
+Update your hosts file and add one host that target the `127.0.0.1`.
+On windows `C:\windows\system32\drivers\etc\hosts`, on Linux `/etc/hosts`.
+```
+127.0.0.1 my.project.sandbox
+```
+
 ## Apache
 When using Apache you should add a new Virtual Host.
 On Laragon: C:\laragon\etc\apache2\sites-enabled\_.conf
@@ -14,13 +21,7 @@ On Laragon: C:\laragon\etc\apache2\sites-enabled\_.conf
 </VirtualHost>
 ```
 
-Update your hosts file and add one host that target the `127.0.0.1`.
-On windows `C:\windows\system32\drivers\etc\hosts`, on Linux `/etc/hosts`.
-```
-127.0.0.1 my.project.sandbox
-```
-
-Restart Apache
+Then restart your Apache
 
 ## Nginx
 Add new file into `/etc/nginx/sites-available/`.
@@ -53,3 +54,5 @@ server {
   }
 }
 ```
+
+Then restart your Nginx
