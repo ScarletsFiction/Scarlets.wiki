@@ -27,7 +27,7 @@ The fourth parameter is used if you want to append text after the bar was render
 
 ```php
 for($i=0; $i <= 100; $i++){
-    $bar->update($index, ++$i, "$i/100", rand(100, 200).' KB/s');
+    $bar->update($index, $i, "$i/100", rand(100, 200).' KB/s');
 }
 ```
 
@@ -92,9 +92,20 @@ $bar->barLength = 30;
   ],
 ]);
 
+$bar = new \Scarlets\Console\ProgressBar();
+
+// It's better to hide the caret/cursor
+\Scarlets\Console::hideCursor();
+
 $bar->setWaitingStyle("<r1/>");
 $bar->setProgressStyle("🍎"); // Try it with apple on your try
 $bar->setCompletedStyle('<cyan>%s</cyan>', "<r2/>");
+
+$index = $bar->add('Yahoo', 100);
+for($i=0; $i <= 100; $i++){
+    $bar->update($index, $i, "$i/100", rand(100, 200).' KB/s');
+}
+\Scarlets\Console::showCursor();
 ```
 
 ![1565461199224](https://user-images.githubusercontent.com/11073373/62832210-232e7500-bc55-11e9-81b8-217ef32c00f5.gif)
