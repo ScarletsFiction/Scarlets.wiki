@@ -1,4 +1,5 @@
   * [Framework](https://github.com/ScarletsFiction/Scarlets/wiki)
+    * [Installation](https://github.com/ScarletsFiction/Scarlets/wiki/Installation)
     * [CLI](https://github.com/ScarletsFiction/Scarlets/wiki/Framework_CLI)
     * [Event](https://github.com/ScarletsFiction/Scarlets/wiki/Framework_Event)
     * [Log](https://github.com/ScarletsFiction/Scarlets/wiki/Framework_Log)
